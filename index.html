@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Varnika 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffb6c1,#ffd1dc);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+h1{
+  color:white;
+  font-size:2.3em;
+  margin-bottom:20px;
+}
+
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  font-size:1em;
+  margin:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.main-btn{
+  background:linear-gradient(45deg,#ff69b4,#ff85c1);
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.yes-btn{
+  background:#ff4da6;
+  color:white;
+}
+
+.no-btn{
+  background:white;
+  color:#ff4da6;
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+.message{
+  margin-top:20px;
+  color:white;
+  font-size:1.2em;
+  max-width:85%;
+  min-height:80px;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sorry Varnika 🥺💖</h1>
+
+<button class="main-btn" onclick="startApology()">Tap if you still like me 👉👈</button>
+
+<div class="message" id="apology"></div>
+
+<div id="forgiveButtons" style="display:none;">
+  <button class="yes-btn" onclick="forgiven()">Yes, I forgive you 💖</button>
+  <button class="no-btn" id="noBtn" onclick="shrinkNo()">No 😒</button>
+</div>
+
+<script>
+
+let scale = 1;
+
+function startApology(){
+  typeMessage();
+  startHearts();
+  document.getElementById("forgiveButtons").style.display="block";
+}
+
+function typeMessage(){
+  const text="I’m really really sorry Varnika 🥺 I didn’t mean to hurt you. You’re too important to me for silly mistakes to come between us. You can’t stay mad at me forever… right? 😏💖";
+  let i=0;
+  const speed=40;
+  const apology=document.getElementById("apology");
+  apology.innerHTML="";
+  function type(){
+    if(i<text.length){
+      apology.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(type,speed);
+    }
+  }
+  type();
+}
+
+function forgiven(){
+  document.getElementById("apology").innerHTML=
+  "Yayyy 🥺💖 I promise I’ll be better. Thank you for forgiving me. <br><br> — From Bruh 💌";
+}
+
+function shrinkNo(){
+  const btn=document.getElementById("noBtn");
+  scale -= 0.2;
+
+  if(scale <= 0.2){
+    btn.style.display="none";
+    document.getElementById("apology").innerHTML=
+    "Okay okay 😭 I deserve that. But I’ll keep trying until you forgive me 💖<br><br>— From Bruh";
+  } else {
+    btn.style.transform="scale("+scale+")";
+  }
+}
+
+function startHearts(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },400);
+}
+
+</script>
+
+</body>
+</html>
